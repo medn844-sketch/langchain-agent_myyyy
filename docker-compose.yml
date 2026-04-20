@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sh -c "cd /app/backend && python server.py"
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SERPAPI_API_KEY=${SERPAPI_API_KEY}
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sh -c "cd /app/frontend && python app.py"
+    ports:
+      - "7860:7860"
+    environment:
+      - API_URL=http://backend:8000/invoke
+    depends_on:
+      - backend
